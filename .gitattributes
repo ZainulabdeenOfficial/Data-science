@@ -1,2 +1,2 @@
-Assignment[[:space:]]1/house_prices.csv filter=lfs diff=lfs merge=lfs -text
 Assignment[[:space:]]1/house_price_cleaned.csv filter=lfs diff=lfs merge=lfs -text
+Assignment[[:space:]]1/house_prices.csv filter=lfs diff=lfs merge=lfs -text
