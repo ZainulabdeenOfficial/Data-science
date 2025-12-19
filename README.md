@@ -1,6 +1,6 @@
 <div align="center">
 
-![Data Science Repository Banner](https://raw.githubusercontent.com/ZainulabdeenOfficial/Data-science/main/assets/banner.png)
+![Data Science Repository Banner](https://github.com/ZainulabdeenOfficial/Data-science/blob/main/assets/banner.svg)
 
 # 📊 Data Science Portfolio
 
