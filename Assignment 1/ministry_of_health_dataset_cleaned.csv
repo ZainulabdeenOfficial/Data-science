@@ -1,0 +1,4 @@
+"ID","Age","BMI","ExerciseHours","SleepHours","Smoker","BloodPressure","Cholesterol","HeartDisease"
+1,25,22.1,5,7,"No",120,180,"No"
+2,52,29.4,2,6,"Yes",145,220,"Yes"
+3,37,27.8,2,6,"No",138,200,"No"

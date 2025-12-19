@@ -1,0 +1,4 @@
+"ID","Age","BMI","ExerciseHours","SleepHours","Smoker","BloodPressure","Cholesterol","HeartDisease","Age_z","BMI_z","Cholesterol_z","BloodPressure_minmax","ExerciseHours_decimal"
+1,25,22.1,5,7,"No",120,180,"No",-0.960987652240945,-1.12932521594214,-1,0,0.5
+2,52,29.4,2,6,"Yes",145,220,"Yes",1.0349097793364,0.773153417068081,1,1,0.2
+3,37,27.8,2,6,"No",138,200,"No",-0.0739221270954573,0.35617179887406,0,0.72,0.2

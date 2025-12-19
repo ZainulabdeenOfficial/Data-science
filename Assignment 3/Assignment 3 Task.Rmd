@@ -1,0 +1,118 @@
+# 1) Packages
+set.seed(42)
+libs <- c("tidyverse", "VIM", "caret", "rpart", "rpart.plot", 
+          "e1071", "class", "pROC", "reshape2", "ggplot2")
+lapply(libs, require, character.only = TRUE)
+
+# 2) Load dataset
+
+df <- read.csv("Titanic-Dataset.csv", stringsAsFactors = FALSE)
+cat("Rows:", nrow(df), "  Columns:", ncol(df), "\n")
+# 3) Select relevant columns
+df <- df %>%
+  select(Survived, Pclass, Sex, Age, SibSp, Parch, Fare, Embarked)
+
+df$Survived <- factor(df$Survived, levels = c(0, 1))
+# 4) Handle missing values
+df[df == ""] <- NA
+na_cols <- c("Age", "Fare", "Embarked")
+df_imp <- kNN(df, variable = na_cols, k = 5, imp_var = FALSE)
+cat("Missing values after kNN imputation:\n")
+print(colSums(is.na(df_imp)))
+# 5) Encode categorical variables
+df_imp$Sex <- as.factor(df_imp$Sex)
+df_imp$Embarked <- as.factor(df_imp$Embarked)
+# 6) Normalize numeric variables (Min–Max)
+num_cols <- df_imp %>% select(where(is.numeric)) %>% names()
+for (col in num_cols) {
+  min_val <- min(df_imp[[col]], na.rm = TRUE)
+  max_val <- max(df_imp[[col]], na.rm = TRUE)
+  df_imp[[col]] <- (df_imp[[col]] - min_val) / (max_val - min_val)
+}
+# 7) Train/Test Split (80/20)
+set.seed(42)
+repeat {
+  idx <- createDataPartition(df_imp$Survived, p = 0.8, list = FALSE)
+  train <- df_imp[idx, ]
+  test  <- df_imp[-idx, ]
+  if (length(unique(train$Survived)) == 2 & length(unique(test$Survived)) == 2) break
+}
+# 8) Train Models
+tree <- rpart(Survived ~ ., data = train, method = "class")
+nb   <- naiveBayes(Survived ~ ., data = train)
+xtr <- model.matrix(Survived ~ ., data = train)[, -1]
+xte <- model.matrix(Survived ~ ., data = test)[, -1]
+ytr <- train$Survived
+yte <- test$Survived
+knn_pred <- knn(train = xtr, test = xte, cl = ytr, k = 5, prob = TRUE)
+knn_prob <- ifelse(knn_pred == "1", attr(knn_pred, "prob"), 1 - attr(knn_pred, "prob"))
+pred_tree_all <- predict(tree, test, type = "prob")
+pred_tree <- if ("1" %in% colnames(pred_tree_all)) pred_tree_all[, "1"] else rep(0, nrow(test))
+pred_nb_all <- predict(nb, test, type = "raw")
+pred_nb <- if ("1" %in% colnames(pred_nb_all)) pred_nb_all[, "1"] else rep(0, nrow(test))
+# 9) Function: Plot confusion matrix
+plot_cm <- function(cm, title = "Confusion Matrix") {
+  cm_df <- as.data.frame(cm)
+  colnames(cm_df) <- c("Predicted", "Actual", "Freq")
+  ggplot(cm_df, aes(x = Actual, y = Predicted, fill = Freq)) +
+    geom_tile(color = "black") +
+    geom_text(aes(label = Freq), size = 6) +
+    scale_fill_gradient(low = "white", high = "steelblue") +
+    labs(title = title) +
+    theme_minimal() +
+    theme(axis.text = element_text(size = 12),
+          axis.title = element_text(size = 14))
+}
+
+
+# 10) Function: Compute metrics + display confusion matrix
+
+metrics <- function(true, prob, name) {
+  pred <- ifelse(prob >= 0.5, "1", "0")
+  cm <- table(Predicted = pred, Actual = true)
+  
+  cat("\nConfusion Matrix for", name, ":\n")
+  print(cm)
+  
+  # Plot diagram
+  print(plot_cm(cm, paste("Confusion Matrix -", name)))
+  
+  acc  <- mean(pred == true)
+  prec <- sum(pred == "1" & true == "1") / sum(pred == "1")
+  rec  <- sum(pred == "1" & true == "1") / sum(true == "1")
+  f1   <- 2 * prec * rec / (prec + rec)
+  
+  auc_val <- if (length(unique(true)) < 2) NA else as.numeric(auc(roc(true, prob, levels = c("0", "1"))))
+  
+  data.frame(Model = name, Accuracy = acc, Precision = prec, Recall = rec, F1 = f1, AUC = auc_val)
+}
+
+
+# 11) Evaluate all models
+
+res <- bind_rows(
+  metrics(yte, pred_tree, "Decision Tree"),
+  metrics(yte, pred_nb, "Naive Bayes"),
+  metrics(yte, knn_prob, "kNN")
+)
+print(res)
+
+
+# 12) Visualize Decision Tree
+
+rpart.plot(tree, main = "Decision Tree - Titanic Survival")
+
+
+# 13) ROC Curves
+
+roc_tree <- roc(yte, pred_tree, levels = c("0", "1"))
+roc_nb   <- roc(yte, pred_nb, levels = c("0", "1"))
+roc_knn  <- roc(yte, knn_prob, levels = c("0", "1"))
+
+plot(roc_tree, col = "blue", main = "ROC Curves for Titanic Models")
+lines(roc_nb, col = "green")
+lines(roc_knn, col = "red")
+legend("bottomright", legend = c("Decision Tree", "Naive Bayes", "kNN"),
+       col = c("blue", "green", "red"), lty = 1)
+
+cat("\nDone. Models trained, normalized (0–1), metrics & diagrams displayed.\n")
