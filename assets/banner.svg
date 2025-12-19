@@ -1,49 +1,74 @@
 <svg width="1200" height="300" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="rainbow" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#764ba2;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f093fb;stop-opacity: 1" />
+      <stop offset="75%" style="stop-color:#4facfe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
     </linearGradient>
-    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:0.8" />
-      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:0.8" />
-    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
   
   <!-- Background -->
-  <rect width="1200" height="300" fill="url(#grad1)"/>
+  <rect width="1200" height="300" fill="url(#rainbow)"/>
   
-  <!-- Decorative circles -->
-  <circle cx="100" cy="50" r="80" fill="url(#grad2)" opacity="0.3"/>
-  <circle cx="1100" cy="250" r="60" fill="url(#grad2)" opacity="0.3"/>
-  <circle cx="950" cy="80" r="40" fill="#ffffff" opacity="0.2"/>
+  <!-- Abstract shapes -->
+  <circle cx="150" cy="80" r="60" fill="#ffffff" opacity="0.15"/>
+  <circle cx="1050" cy="220" r="70" fill="#ffffff" opacity="0.15"/>
+  <rect x="800" y="50" width="100" height="100" rx="20" fill="#ffffff" opacity="0.1" transform="rotate(25 850 100)"/>
+  <rect x="250" y="180" width="80" height="80" rx="15" fill="#ffffff" opacity="0.1" transform="rotate(-15 290 220)"/>
   
   <!-- Main title -->
-  <text x="600" y="120" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#ffffff" text-anchor="middle">
+  <text x="600" y="95" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="bold" fill="#ffffff" text-anchor="middle" filter="url(#glow)">
     DATA SCIENCE
   </text>
   
+  <!-- Underline -->
+  <rect x="400" y="110" width="400" height="4" rx="2" fill="#ffffff" opacity="0.8"/>
+  
   <!-- Subtitle -->
-  <text x="600" y="170" font-family="Arial, sans-serif" font-size="32" fill="#ffffff" text-anchor="middle" opacity="0.9">
-    Portfolio & Projects
+  <text x="600" y="155" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#ffffff" text-anchor="middle" opacity="0.95">
+    Portfolio &amp; Projects
   </text>
   
-  <!-- Icons/Symbols -->
-  <text x="350" y="240" font-family="Arial, sans-serif" font-size="36" fill="#ffffff" opacity="0.8">
-    📊
-  </text>
-  <text x="480" y="240" font-family="Arial, sans-serif" font-size="36" fill="#ffffff" opacity="0.8">
-    🤖
-  </text>
-  <text x="610" y="240" font-family="Arial, sans-serif" font-size="36" fill="#ffffff" opacity="0.8">
-    📈
-  </text>
-  <text x="740" y="240" font-family="Arial, sans-serif" font-size="36" fill="#ffffff" opacity="0.8">
-    🧠
-  </text>
+  <!-- Feature badges -->
+  <g opacity="0.9">
+    <rect x="250" y="195" width="180" height="40" rx="20" fill="#ffffff" opacity="0.25"/>
+    <text x="340" y="222" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">
+      📊 Analytics
+    </text>
+  </g>
+  
+  <g opacity="0.9">
+    <rect x="445" y="195" width="150" height="40" rx="20" fill="#ffffff" opacity="0.25"/>
+    <text x="520" y="222" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">
+      🤖 ML/AI
+    </text>
+  </g>
+  
+  <g opacity="0.9">
+    <rect x="610" y="195" width="180" height="40" rx="20" fill="#ffffff" opacity="0.25"/>
+    <text x="700" y="222" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">
+      📈 Insights
+    </text>
+  </g>
+  
+  <g opacity="0.9">
+    <rect x="805" y="195" width="145" height="40" rx="20" fill="#ffffff" opacity="0.25"/>
+    <text x="877" y="222" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">
+      🧠 DL
+    </text>
+  </g>
   
   <!-- Bottom text -->
-  <text x="600" y="280" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" opacity="0.7">
-    Machine Learning • Data Analysis • Deep Learning • Visualization
+  <text x="600" y="275" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ffffff" text-anchor="middle" opacity="0.85">
+    Transforming Data into Insights | @ZainulabdeenOfficial
   </text>
 </svg>
